@@ -1,26 +1,124 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:is(.dark *));
 
 @theme inline {
+  --font-display: var(--font-display); /* ← matches syne.variable */
+  --font-body: var(--font-body); /* ← matches dmSans.variable */
+  --font-mono: var(--font-mono); /* ← matches jetbrainsMono.variable */
+  /* ... rest of your theme ... */
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  /* Our custom tokens */
+  --color-bg-primary: #050f0a;
+  --color-bg-secondary: #0a1a10;
+  --color-bg-tertiary: #0d2116;
+  --color-surface: #0a1a10;
+  --color-surface-hover: #0f2318;
+  --color-surface-border: #1a3d25;
+  --color-text-primary: #e8f5ee;
+  --color-text-secondary: #8db99a;
+  --color-text-tertiary: #4d7a5e;
+  --color-green-400: #2eab5f;
+  --color-green-500: #22904e;
+  --color-green-600: #1a7540;
+  --color-cyan-400: #22d3ee;
+
+  @keyframes fadeUp {
+    0% {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-12px);
+    }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ✅ Override shadcn's oklch defaults with our green theme */
+:root {
+  --background: oklch(0.08 0.02 150);
+  --foreground: oklch(0.93 0.02 150);
+  --card: oklch(0.11 0.025 150);
+  --card-foreground: oklch(0.93 0.02 150);
+  --popover: oklch(0.1 0.02 150);
+  --popover-foreground: oklch(0.93 0.02 150);
+  --primary: oklch(0.6 0.15 150);
+  --primary-foreground: oklch(0.08 0.02 150);
+  --secondary: oklch(0.15 0.03 150);
+  --secondary-foreground: oklch(0.75 0.05 150);
+  --muted: oklch(0.15 0.03 150);
+  --muted-foreground: oklch(0.5 0.05 150);
+  --accent: oklch(0.75 0.12 195);
+  --accent-foreground: oklch(0.08 0.02 150);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.22 0.04 150);
+  --input: oklch(0.16 0.03 150);
+  --ring: oklch(0.6 0.15 150);
+  --radius: 0.5rem;
+}
+
+/* Remove the .dark block — we're dark by default */
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: #050f0a;
+}
+::-webkit-scrollbar-thumb {
+  background: #1a7540;
+  border-radius: 2px;
+}
+::selection {
+  background: #2eab5f33;
+  color: #e8f5ee;
 }
